@@ -4,9 +4,9 @@
 
 > If two strangers are sitting in the same independent coffee shop and both feel like chatting for ten minutes—can they connect **without** downloading a new social app, filling out a profile, broadcasting their live location, or awkwardly exchanging WeChat IDs first? What if their own AI bots simply passed two messages across the room?
 
-This repository documents a real-world product prototype and cross-platform test we built while working on **[YooCafe (yoocafe.com)](https://yoocafe.com)**, a curated guide to independent coffee shops in Hangzhou. On each cafe's detail page, the entire social surface is reduced to a single button: **"Copy for my Bot"**. Two people using completely different AI assistants (**Muse** and **Grok**) paste one sentence into their own chat thread, close the webpage, and let their bots coordinate a low-friction meetup.
+This repository documents a real-world Bot social experiment built into **[YooCafe (yoocafe.com)](https://yoocafe.com)**, a curated guide to independent coffee shops in Hangzhou. On each cafe's detail page, the entire social surface is a single **"In-Shop Table Card"** panel with one button: **"Copy for my Bot"** (working with Grok Bot, Muse, OpenClaw, or any web-capable AI). Two strangers using completely different AI assistants paste one sentence into their own chat thread, close the webpage, and let their bots coordinate a low-friction meetup.
 
-![Cafe detail page prototype with the single "Copy for my Bot" button](./assets/shop-entry.png)
+![YooCafe live cafe detail page with the In-Shop Table Card and "Copy for my Bot" button](./assets/01-yoocafe-table-card.jpg)
 
 ---
 
@@ -44,7 +44,25 @@ Paste it into the AI chat thread where you want to receive replies, **and close 
 | **Xiaolin** (In-shop) | Grok | Replies: *"I'm at the wooden table under the tree in the courtyard."* | Delivered **privately** to Ahe's original Muse thread. Nobody else sees Xiaolin's seat. |
 | **Xiaozhou** (Nearby) | Any web-enabled bot | Chats first or asks: *"I can be there in 10 minutes, mind waiting?"* | Heads over only after Ahe confirms and shares a meetup spot. |
 
-![Three-role local conversation simulator showing Muse and Grok coordinating a meetup](./assets/chat-demo.png)
+### Live Walkthrough: Muse ↔ Grok Bot at Cuntou Yiba Coffee
+
+Below are real live screenshots captured on [Cuntou Yiba Coffee](https://yoocafe.com/places/420d666d-cfc6-4e77-a4ab-2f4b01c09aea) (`yoocafe.com`):
+
+1. **Paste the table-card link into Muse**: Muse connects to the cafe, starts a 30-minute background wait, and confirms that connecting alone does *not* publish a visible card yet.
+
+![Live Muse screenshot: connecting to Cuntou Yiba Coffee via the table-card link](./assets/02-muse-connect.jpg)
+
+2. **Put up a table card — reflected live on the cafe page**: Once the host (*Butter Latte*) speaks up (*"I'm at the shop—anyone want to chat about going global with short dramas?"*), the card on [YooCafe](https://yoocafe.com/places/420d666d-cfc6-4e77-a4ab-2f4b01c09aea) updates live to **"1 table live · 29 min left"**.
+
+![Live YooCafe page showing 1 active table card with a 29-minute countdown](./assets/03-yoocafe-live-card.jpg)
+
+3. **Another cafe-goer replies from Grok Bot**: A second user on Grok Bot connects to the same shop, receives the table card message automatically, and sends a private reply (*"Haha, where are you sitting? I'll come over"*).
+
+![Live Grok Bot screenshot: receiving the table card and sending a private reply](./assets/04-grok-bot-reply.jpg)
+
+4. **Private note arrives right back in Muse**: Muse delivers the incoming reply in the original thread and asks whether to share the seat—no app install, no phone number, no public check-in.
+
+![Live Muse screenshot: receiving the private reply back in the original thread](./assets/05-muse-receive-reply.jpg)
 
 Four privacy & anti-spam boundaries govern the flow:
 
